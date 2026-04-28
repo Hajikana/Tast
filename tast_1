@@ -1,0 +1,50 @@
+import streamlit as st
+from streamlit_confetti import confetti
+
+# 1. ตั้งค่าหน้าเว็บ
+st.set_page_config(page_title="Special for You", page_icon="💝")
+
+# 2. ปรับแต่งความสวยงาม (CSS)
+st.markdown("""
+    <style>
+    .stApp { background-color: #FFF5F7; }
+    h1 { color: #FF4D6D; text-align: center; }
+    p { font-size: 18px; text-align: center; }
+    .stButton>button { 
+        width: 100%;
+        background-color: #FF85A2; 
+        color: white; 
+        border-radius: 20px;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+# 3. เนื้อหาหน้าเว็บ
+st.title("💖 ของขวัญพิเศษสำหรับเธอ")
+st.write("สวัสดีจ๊ะ... มีอะไรจะบอกแหละ แต่ต้องตอบคำถามให้ถูกก่อนนะ!")
+
+# ส่วนคำถามเช็คตัวจริง
+answer = st.text_input("เราเจอกันครั้งแรกวันที่เท่าไหร่? (เช่น 01/01/2024)")
+
+if answer:
+    if "202" in answer: # คุณสามารถเปลี่ยนเป็นวันที่ที่ถูกต้องของคุณได้
+        st.success("ถูกต้อง! จำเก่งจังเลย ❤️")
+        
+        # กล่องของขวัญ
+        if st.button("กดเปิดกล่องของขวัญ 🎁"):
+            confetti() # โปรยกระดาษสี
+            st.balloons() # ปล่อยลูกโป่ง
+            
+            st.markdown("### ถึง... [ชื่อแฟนคุณ]")
+            st.write("ขอบคุณที่อยู่ด้วยกันนะ วันนี้พาไปกินของอร่อยกัน!")
+            
+            # ใส่รูปภาพ (ใช้ URL จากเน็ตหรือเว็บฝากรูป)
+            st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJpbmZ1M3p6bmR6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/KztT2c4u8mYYUiMKZL/giphy.gif")
+            
+            # แบบสอบถามกวนๆ
+            mood = st.select_slider("วันนี้รักเค้าแค่ไหน?", options=["นิดนึง", "ปานกลาง", "มาก", "มากที่สุดในโลก"])
+            if mood == "มากที่สุดในโลก":
+                st.balloons()
+                st.write("งื้อออ รักเหมือนกันครับ! 🥰")
+    else:
+        st.error("อ้าว ผิดแล้วว ลองนึกใหม่สิ๊!")
